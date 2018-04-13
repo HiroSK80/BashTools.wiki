@@ -1,0 +1,73 @@
+= BashTools
+
+== Console output
+
+[options="header"]
+|===
+|classic|tools|result
+|
+```bash
+echo "Example line"
+```
+|
+```bash
+print "Example line"
+```
+|`Example line`
+|
+```bash
+echo "[=======]"
+echo "  Title  "
+echo "[=======]"
+```
+|
+```bash
+print title "Title"
+```
+|
+```
+[=======]
+  Title  
+[=======]
+```
+|
+```bash
+echo "Error: Message!"
+exit 1
+```
+|
+```bash
+print error "Message" 1
+```
+|`Error: Message!`
+|
+```bash
+NUMBER=1
+echo "  ${NUMBER}. initial step"
+let NUMBER++
+echo "  ${NUMBER}. second step"
+
+CHAR=a
+echo "  ${CHAR}. char step"
+CHAR="`echo "$CHAR" | tr "a-z" "b-z_"`"
+echo "  ${CHAR}. second char step"
+```
+|
+```bash
+NUMBER=1
+print step NUMBER "initial step"
+print step NUMBER "second step"
+
+CHAR="a"
+print step CHAR "char step"
+print step CHAR "second char step"
+```
+|
+```
+  1. initial step
+  2. second step
+
+  a. char step
+  b. second char step
+```
+|===
