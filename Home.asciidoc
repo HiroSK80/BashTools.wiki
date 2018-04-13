@@ -43,31 +43,31 @@ print error "Message" 1
 |
 ```bash
 NUMBER=1
-echo "  ${NUMBER}. initial step"
+echo "  ${NUMBER}. initial"
 let NUMBER++
-echo "  ${NUMBER}. second step"
+echo "  ${NUMBER}. second"
 
 CHAR=a
-echo "  ${CHAR}. char step"
+echo "  ${CHAR}. char"
 CHAR="`echo "$CHAR" | tr "a-z" "b-z_"`"
-echo "  ${CHAR}. second char step"
+echo "  ${CHAR}. second char"
 ```
 |
 ```bash
 NUMBER=1
-print step NUMBER "initial step"
-print step NUMBER "second step"
+print step NUMBER "initial"
+print step NUMBER "second"
 
 CHAR="a"
-print step CHAR "char step"
-print step CHAR "second char step"
+print step CHAR "char"
+print step CHAR "second char"
 ```
 |
 ```
-  1. initial step
-  2. second step
+  1. initial
+  2. second
 
-  a. char step
-  b. second char step
+  a. char
+  b. second char
 ```
 |===
