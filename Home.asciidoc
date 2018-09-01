@@ -1,5 +1,35 @@
 = BashTools
 
+== Usage
+
+Simple insert this code into begining of your code: ```. <tools.sh> [options]```
+
+=== shortest version
+```bash
+. "$(dirname $0)/tools.sh"
+```
+
+=== shortest version extended
+with process tools known arguments and others put via command_options to $COMMAND, $OPTION, ...
+```bash
+. "$(dirname $0)/tools.sh" "$@"
+```
+
+=== good version
+with process tool known arguments, some predefined arguments and tools included check
+```bash
+      export TOOLS_FILE="$(dirname $0)/tools.sh"
+      . "$TOOLS_FILE" --debug --debug-variable --debug-function --debug-right "$@" || { echo "Error: Can't load \"$TOOLS_FILE\" file!" && exit 1; }
+```
+
+=== long version
+```bash
+      unset TOOLS_LOADED
+      export TOOLS_FILE="$(dirname $0)/tools.sh"
+      . "$TOOLS_FILE" --debug --debug-right --debug-function --debug-variable "$@"
+      test "$TOOLS_LOADED" != "yes" && echo "Error: Can't load \"$TOOLS_FILE\" file!" && exit 1
+```
+
 == Console output
 
 [options="header"]
@@ -49,7 +79,7 @@ echo "  ${NUMBER}. second"
 
 CHAR=a
 echo "  ${CHAR}. char"
-CHAR="`echo "$CHAR" | tr "a-z" "b-z_"`"
+CHAR="$(echo "$CHAR" | tr "a-z" "b-z_")"
 echo "  ${CHAR}. second char"
 ```
 |
